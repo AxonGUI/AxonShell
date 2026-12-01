@@ -99,7 +99,7 @@ jobs:
       - name: 取 axon 前端产物
         working-directory: examples/basic
         run: |
-          npm install axon-gui@^1.5.0 --no-save
+          npm install axon-gui@^1.5.1 --no-save
           test -f node_modules/axon-gui/dist/axon.umd.cjs
       - name: 窗口自检（真窗口，cocoa）
         working-directory: examples/basic
