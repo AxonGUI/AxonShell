@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [0.3.7] - 2026-12-02
+
+### 变更
+
+- 加 `py.typed`（PEP 561）：`axon_shell/window.py` 的注解本来就完整，但包里没有这个
+  标记，下游 mypy 只能整包 `ignore_missing_imports`，等于把类型信息关掉。现在可以直接
+  `from axon_shell import ...` 并拿到类型，不需要 override。
+
 ## [0.3.6] - 2026-12-02
 
 ### 变更
