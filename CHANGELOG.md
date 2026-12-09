@@ -1,3 +1,11 @@
+## [0.3.13] - 2026-12-09
+
+### 变更
+
+- 依赖跟到 `axon-gui>=5.8.11`（npm `^1.5.9`）：协议 v2 的多控制器、控制器 SDK 独立成
+  `axon-controller` 包；`AxonController.register` / `RemoteController` 的 `id` 变为可选。
+- CI 安装口径同步到 `>=5.8.11` / `^1.5.9`。
+
 ## [0.3.9] - 2026-12-02
 
 ### 变更
