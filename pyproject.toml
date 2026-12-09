@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "axon-shell"
-version = "0.3.14"
+version = "0.3.15"
 description = "The native window layer for Axon apps: frameless window, drag regions, window control, native menu bridge. No UI, no CSS."
 readme = "README.md"
 requires-python = ">=3.12,<3.16"
@@ -20,7 +20,7 @@ classifiers = [
   "Topic :: Desktop Environment :: Window Managers",
   "License :: OSI Approved :: MIT License",
 ]
-dependencies = ["axon-gui>=5.8.12"]
+dependencies = ["axon-gui>=5.8.13"]
 
 [project.urls]
 Repository = "https://github.com/AxonGUI/AxonShell"
