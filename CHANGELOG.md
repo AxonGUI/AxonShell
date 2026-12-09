@@ -5,6 +5,14 @@
 - 依赖跟到 `axon-gui>=5.8.7`（npm `^1.5.5`）：5.8.7 让握手带上协议版本，新前端遇到
   5.8.6 及更早的后端时不再发送它解不开的压缩块。Shell 的 `windows-exe` 与 `ci` 安装口径同步。
 
+## [0.3.10] - 2026-12-09
+
+### 变更
+
+- 依赖跟到 `axon-gui>=5.8.8`（npm `^1.5.6`）：5.8.8 新增进程外控制器协议 v1
+  （`axon.RemoteController`）与 Node SDK（`axon-gui/controller`）。Shell 的 CI 与
+  `windows-exe` 安装口径同步。
+
 # 更新日志
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
