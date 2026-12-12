@@ -27,7 +27,7 @@
 ## 安装
 
 ```bash
-pip install axon-shell      # 会一并装上 axon-gui>=6.0.0 与 PySide6
+pip install axon-shell      # 会一并装上 axon-gui>=6.0.3 与 PySide6
 ```
 
 版本：`axon-shell` 0.3.6、`axon-gui` 5.8.5。Python 3.12 / 3.13 / 3.14 / 3.15 都在 CI 里跑无头自检（声明支持 `>=3.12,<3.16`）。装完 `python -c "import axon, axon_shell"` 不报错就对了。
