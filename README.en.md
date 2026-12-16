@@ -27,10 +27,10 @@ Everything else is frontend work. So this package is small on purpose: you can a
 ## Install
 
 ```bash
-pip install axon-shell      # pulls axon-gui>=6.0.13 and PySide6
+pip install axon-shell      # pulls axon-gui>=6.0.14 and PySide6
 ```
 
-Versions: `axon-shell` 0.5.1, `axon-gui` 6.0.13. Headless smoke tests run on Python 3.12, 3.13, 3.14 and 3.15 in CI (declared support `>=3.12,<3.16`). If `python -c "import axon, axon_shell"` is quiet, you are set.
+Versions: `axon-shell` 0.5.2, `axon-gui` 6.0.14. Headless smoke tests run on Python 3.12, 3.13, 3.14 and 3.15 in CI (declared support `>=3.12,<3.16`). If `python -c "import axon, axon_shell"` is quiet, you are set.
 
 ## Thirty seconds
 
