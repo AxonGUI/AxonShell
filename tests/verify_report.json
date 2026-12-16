@@ -1,5 +1,5 @@
 {
-  "when": "2026-12-11 08:36:17",
+  "when": "2026-12-16 05:04:17",
   "results": [
     {
       "name": "boot/connected",
@@ -100,6 +100,21 @@
       "name": "window/close_guard",
       "ok": true,
       "detail": "有守卫时窗口没被关掉"
+    },
+    {
+      "name": "hostwindow/state",
+      "ok": true,
+      "detail": "state={'platform': 'linux', 'maximized': False, 'fullScreen': False, 'visible': True, 'focused': True, 'alwaysOnTop': False, 'resizable': True, 'x': 24, 'y': 120, 'width': 760, 'height': 560}"
+    },
+    {
+      "name": "hostwindow/maximize",
+      "ok": true,
+      "detail": "maximized=True"
+    },
+    {
+      "name": "hostwindow/close",
+      "ok": true,
+      "detail": "windows=['BasicDemo']"
     },
     {
       "name": "menu/native:popup",

@@ -1,3 +1,20 @@
+## 0.5.0
+
+### 破坏性变更
+
+- `WindowBridge` 不再作为公开类导出；改用 `WindowController`（`from axon_shell import WindowBridge` 会给 DeprecationWarning，仍返回控制器类）。窗口请用 `ShellWindow(host, …)` 或 `AxonShellWindow(…)`。
+- 依赖 `axon-gui>=6.0.12`：宿主壳原语与事件（Qt 的 `window.frameless` / `window.drag` / `window.menu`，`windowState` / `windowCloseRequested` / `windowMenu` / `windowClosed`）。
+
+### 新增
+
+- `ShellWindow(host, web_name, url, …)`：宿主无关的窗口壳，只有 `host` 一个依赖；方法体走 `host.window_control` / `window_state` / `screens` / 宿主事件。Qt 宿主上壳原语齐全。
+- 初始的 title / min_size / drag_regions / 居中按宿主 caps 应用；不支持的操作抛 `AxonCapabilityError`，不静默降级。
+- `AxonShellWindow` 保留为 Qt 兼容入口，新增 `host=` 关键字（只能是 PySide6 宿主，其它宿主抛 `TypeError` 并指向 `ShellWindow`）。
+
+### 验证
+
+- 本机 offscreen：`tests/verify.py` 24 条全绿（新增 `hostwindow/state`、`hostwindow/maximize`、`hostwindow/close` 三条宿主无关 ShellWindow 断言）；CI 覆盖 Python 3.12–3.15。
+
 ## 0.4.9
 
 - 依赖钉到 `axon-gui>=6.0.11`（npm `^2.0.11`）。
