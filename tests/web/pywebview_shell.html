@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AxonShell · pywebview</title>
+    <style>
+      html, body { margin: 0; height: 100%; font: 13px/1.4 sans-serif; background: #f4f4f2; }
+      #bar { height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 10px; background: #23262b; color: #eee; }
+      #bar button { margin-left: auto; }
+      #out { padding: 10px; white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <header id="bar" data-axon-drag>
+      <span>AxonShell</span>
+      <button id="winClose" data-axon-window="close" data-axon-no-drag>close</button>
+    </header>
+    <pre id="out">boot</pre>
+    <script src="/vendor/axon.umd.cjs"></script>
+    <script src="/axon-shell/shell.js"></script>
+    <script>
+      (function () {
+        var S = (window.__shell = {
+          phase: "start",
+          error: null,
+          connected: false,
+          platform: "",
+          caps: [],
+          states: [],
+          closeRequests: 0,
+          autoConfirm: false,
+        });
+        function show(text) {
+          var el = document.getElementById("out");
+          if (el) el.textContent = String(text);
+        }
+        function api() {
+          return window.pywebview && window.pywebview.api;
+        }
+        async function boot() {
+          for (var i = 0; i < 200 && !api(); i++) {
+            await new Promise(function (r) { setTimeout(r, 50); });
+          }
+          if (!api()) throw new Error("pywebview.api 没有出现");
+          window.axon.setTransport(new window.axon.PyWebviewTransport());
+          S.phase = "transport";
+          var status = await window.axon.AxonInit();
+          S.connected = !!(status && status.ready);
+          S.caps = Array.from(window.axon.Axon.caps || []);
+          if (!S.connected) throw new Error("AxonInit: " + JSON.stringify(status));
+          S.phase = "inited";
+          window.AxonShell.window.onState(function (st) {
+            S.states.push(st);
+            if (st && st.platform) S.platform = st.platform;
+          });
+          window.AxonShell.window.onCloseRequest(function () {
+            S.closeRequests += 1;
+            if (S.autoConfirm) window.AxonShell.window.confirmClose();
+          });
+          window.AxonShell.init();
+          S.phase = "ready";
+          show("ready");
+        }
+        boot().catch(function (err) {
+          S.error = String((err && err.stack) || err);
+          show("error: " + S.error);
+        });
+      })();
+    </script>
+  </body>
+</html>

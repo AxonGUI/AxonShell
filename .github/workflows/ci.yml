@@ -53,12 +53,12 @@ jobs:
       - name: 装 axon-gui 与依赖
         run: |
           python -m pip install --upgrade pip
-          python -m pip install "axon-gui>=6.0.14"
+          python -m pip install "axon-gui>=6.0.15"
           python -m pip install -e .
       - name: 取 axon 前端产物
         working-directory: examples/basic
         run: |
-          npm install axon-gui@^2.0.14 --no-save
+          npm install axon-gui@^2.0.15 --no-save
           test -f node_modules/axon-gui/dist/axon.umd.cjs
       - name: 窗口自检
         working-directory: examples/basic
@@ -71,6 +71,42 @@ jobs:
         with:
           name: verify-report-${{ matrix.python-version }}
           path: tests/verify_report.json
+          if-no-files-found: ignore
+
+  # pywebview 宿主：壳原语要在真实 WebKitGTK 窗口里验。最大化/最小化/移动/缩放
+  # 生效需要窗口管理器（v1 verify_pywebview 检测到 openbox 会自己起一个）。
+  pywebview:
+    name: pywebview 壳验证（真实 WebKitGTK）
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: 系统依赖（WebKitGTK + 虚拟显示 + 窗口管理器）
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq python3-gi gir1.2-webkit2-4.1 libegl1 libgl1 xvfb openbox
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: 建 venv（system-site-packages 才能看到 apt 装的 python3-gi）
+        run: python3 -m venv --system-site-packages .venv-pw
+      - name: 装 axon-gui、pywebview 与本包
+        run: |
+          .venv-pw/bin/pip install --upgrade pip
+          .venv-pw/bin/pip install -q "axon-gui>=6.0.15" pywebview
+          .venv-pw/bin/pip install -q -e .
+      - name: 取 axon 前端产物
+        working-directory: examples/basic
+        run: |
+          npm install axon-gui@^2.0.15 --no-save
+          test -f node_modules/axon-gui/dist/axon.umd.cjs
+      - name: pywebview 壳验收
+        run: timeout 300 xvfb-run -a -s "-screen 0 1280x800x24" .venv-pw/bin/python tests/verify_pywebview.py
+      - name: 上传报告
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: verify-pywebview-report
+          path: tests/verify_pywebview_report.json
           if-no-files-found: ignore
 
   # macOS：窗口层是「原生那一层」，在别的平台上跑通不代表 macOS 上也能开窗。
@@ -94,12 +130,12 @@ jobs:
       - name: 装 axon-gui 与依赖
         run: |
           python -m pip install --upgrade pip
-          python -m pip install "axon-gui>=6.0.14"
+          python -m pip install "axon-gui>=6.0.15"
           python -m pip install -e .
       - name: 取 axon 前端产物
         working-directory: examples/basic
         run: |
-          npm install axon-gui@^2.0.14 --no-save
+          npm install axon-gui@^2.0.15 --no-save
           test -f node_modules/axon-gui/dist/axon.umd.cjs
       - name: 窗口自检（真窗口，cocoa）
         working-directory: examples/basic

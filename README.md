@@ -27,10 +27,10 @@
 ## 安装
 
 ```bash
-pip install axon-shell      # 会一并装上 axon-gui>=6.0.14 与 PySide6
+pip install axon-shell      # 会一并装上 axon-gui>=6.0.15 与 PySide6
 ```
 
-版本：`axon-shell` 0.5.2、`axon-gui` 6.0.14。Python 3.12 / 3.13 / 3.14 / 3.15 都在 CI 里跑无头自检（声明支持 `>=3.12,<3.16`）。装完 `python -c "import axon, axon_shell"` 不报错就对了。
+版本：`axon-shell` 0.5.3、`axon-gui` 6.0.15。Python 3.12 / 3.13 / 3.14 / 3.15 都在 CI 里跑无头自检（声明支持 `>=3.12,<3.16`）。装完 `python -c "import axon, axon_shell"` 不报错就对了。
 
 ## 三十秒接上
 
@@ -180,8 +180,15 @@ python ../../tests/verify.py   # 端到端：拖拽区、按钮、状态、缩�
 
 ```bash
 python examples/basic/main.py --smoke     # 连通 + 拖拽区 + 窗口
-python tests/verify.py                    # 11 条断言，退出码 = 失败数
+python tests/verify.py                    # Qt 宿主：24 条断言（Windows 才有的原生菜单项记 SKIP）
+xvfb-run -a python tests/verify_pywebview.py  # pywebview 宿主（真实 WebKitGTK）：29 条断言
 ```
+
+`verify_pywebview.py` 用同一套 `ShellWindow` 断言 pywebview 宿主：状态形状、
+最大化/还原、移动/缩放、置顶、关闭守卫与关闭事件；pywebview 没实现的能力
+（`window.drag` / `window.menu` / `tray`）断言「抛 `AxonCapabilityError` 且不在
+caps 里」，并显式记 SKIP。测试需要一个能读系统 `python3-gi` + WebKitGTK 的
+Python（CI 用 `python3 -m venv --system-site-packages` 建环境）。
 
 ## 版本
 
