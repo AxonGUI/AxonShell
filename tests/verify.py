@@ -394,9 +394,10 @@ class Harness:
 
     def _check_shellwindow(self, shell) -> None:
         state = shell.state()
+        expected = "win32" if sys.platform == "win32" else "darwin" if sys.platform == "darwin" else "linux"
         record(
             "hostwindow/state",
-            state.get("platform") == "linux" and int(state.get("width", 0)) > 0,
+            state.get("platform") == expected and int(state.get("width", 0)) > 0,
             f"state={state}",
         )
         shell.controller.maximize()
