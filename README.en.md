@@ -27,10 +27,10 @@ Everything else is frontend work. So this package is small on purpose: you can a
 ## Install
 
 ```bash
-pip install axon-shell      # pulls axon-gui>=6.0.11 and PySide6
+pip install axon-shell      # pulls axon-gui>=6.0.12 and PySide6
 ```
 
-Versions: `axon-shell` 0.3.6, `axon-gui` 5.8.5. Headless smoke tests run on Python 3.12, 3.13, 3.14 and 3.15 in CI (declared support `>=3.12,<3.16`). If `python -c "import axon, axon_shell"` is quiet, you are set.
+Versions: `axon-shell` 0.5.0, `axon-gui` 6.0.12. Headless smoke tests run on Python 3.12, 3.13, 3.14 and 3.15 in CI (declared support `>=3.12,<3.16`). If `python -c "import axon, axon_shell"` is quiet, you are set.
 
 ## Thirty seconds
 
@@ -97,7 +97,9 @@ print(assets_dir())   # .../axon_shell/assets
 
 | Name | What it does |
 | --- | --- |
-| `AxonShellWindow(web_name, url, title=…, size=…, min_size=…, options=…)` | `AxonGUI` subclass: frameless, icon, initial size clamped to the screen, registers `Axon.Window` |
+| `ShellWindow(host, web_name, url, title=…, size=…, min_size=…, options=…)` | Host-agnostic window shell: depends only on `AxonHost` shell primitives (`window_control` / `window_state` / `screens` / host events), registers `Axon.Window`. Full set on the Qt host (`Pyside6Host`) today; pywebview has the `window.control` / `window.frameless` subset |
+| `AxonShellWindow(web_name, url, title=…, size=…, min_size=…, options=…)` | Qt compatibility entry (host must be the PySide6 host): `AxonGUI` subclass, frameless, icon, initial size clamped to the screen, registers `Axon.Window` |
+| `WindowController` | The class behind `Axon.Window`; since 0.5 `WindowBridge` is no longer exported (importing the old name warns) |
 | `Axon.Window` controller | `minimize` `maximize` `restore` `toggleMaximize` `toggleFullScreen` `close` `setAlwaysOnTop` `setTitle` `setDragRegions` `beginSystemMove` `moveTo` `resizeTo` `moveBy` `frame` `state` `platform` `popupMenu` `closeMenu` |
 | event `window:state` | maximized / fullscreen / geometry changed (coalesced at 60 ms) |
 | event `window:menu` | a native menu item was chosen: `{requestId, id}` |

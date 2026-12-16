@@ -27,10 +27,10 @@
 ## 安装
 
 ```bash
-pip install axon-shell      # 会一并装上 axon-gui>=6.0.11 与 PySide6
+pip install axon-shell      # 会一并装上 axon-gui>=6.0.12 与 PySide6
 ```
 
-版本：`axon-shell` 0.3.6、`axon-gui` 5.8.5。Python 3.12 / 3.13 / 3.14 / 3.15 都在 CI 里跑无头自检（声明支持 `>=3.12,<3.16`）。装完 `python -c "import axon, axon_shell"` 不报错就对了。
+版本：`axon-shell` 0.5.0、`axon-gui` 6.0.12。Python 3.12 / 3.13 / 3.14 / 3.15 都在 CI 里跑无头自检（声明支持 `>=3.12,<3.16`）。装完 `python -c "import axon, axon_shell"` 不报错就对了。
 
 ## 三十秒接上
 
@@ -97,7 +97,9 @@ print(assets_dir())   # .../axon_shell/assets
 
 | 名字 | 说明 |
 | --- | --- |
-| `AxonShellWindow(web_name, url, title=…, size=…, min_size=…, options=…)` | 继承 `AxonGUI`，去系统边框、设图标、初始尺寸不超出屏幕，注册 `Axon.Window` |
+| `ShellWindow(host, web_name, url, title=…, size=…, min_size=…, options=…)` | 宿主无关的窗口壳：只依赖 `AxonHost` 的壳原语（`window_control` / `window_state` / `screens` / 宿主事件），注册 `Axon.Window`。当前 Qt 宿主（`Pyside6Host`）壳原语齐全；pywebview 只有 `window.control` / `window.frameless` 子集 |
+| `AxonShellWindow(web_name, url, title=…, size=…, min_size=…, options=…)` | Qt 兼容入口（`host` 只能是 PySide6 宿主）：`AxonGUI` 子类，去系统边框、设图标、初始尺寸不超出屏幕，注册 `Axon.Window` |
+| `WindowController` | `Axon.Window` 的实现类；0.5 起 `WindowBridge` 不再公开导出（导入旧名会给迁移提示） |
 | `Axon.Window`（控制器） | 见下面「窗口操作清单」 |
 | 事件 `window:closerequest` | 页面注册了关闭守卫（`onCloseRequest`）时，用户点关闭会先发这个 |
 | 事件 `window:state` | 最大化 / 全屏 / 位置尺寸变化（60ms 合并后推一次） |

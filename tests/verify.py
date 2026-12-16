@@ -344,8 +344,7 @@ class Harness:
             600,
             lambda: (
                 record("window/close_guard", self.window.isVisible(), "有守卫时窗口没被关掉"),
-                self.window.__setattr__("_close_guard", False),
-                self.window.__setattr__("_allow_close", False),
+                self.window.set_close_guard(False),
                 self.next(),
             ),
         )
@@ -381,6 +380,47 @@ class Harness:
             )
 
         QTimer.singleShot(200, check)
+
+    # ---- 9) 宿主无关的 ShellWindow：只有 host 一个依赖 ----------------
+    def step_shellwindow(self) -> None:
+        from axon.hosts.pyside6 import host as pyside6_host
+        from axon_shell import ShellWindow
+
+        shell = ShellWindow(
+            pyside6_host, "HostShell", self.url, title="host shell", size=(820, 560)
+        )
+        shell.window.show()
+        QTimer.singleShot(500, lambda: self._check_shellwindow(shell))
+
+    def _check_shellwindow(self, shell) -> None:
+        state = shell.state()
+        record(
+            "hostwindow/state",
+            state.get("platform") == "linux" and int(state.get("width", 0)) > 0,
+            f"state={state}",
+        )
+        shell.controller.maximize()
+        QTimer.singleShot(300, lambda: self._check_shellwindow_max(shell))
+
+    def _check_shellwindow_max(self, shell) -> None:
+        state = shell.state()
+        record(
+            "hostwindow/maximize",
+            state.get("maximized") is True,
+            f"maximized={state.get('maximized')}",
+        )
+        shell.close()
+        QTimer.singleShot(300, self._check_shellwindow_closed)
+
+    def _check_shellwindow_closed(self) -> None:
+        from axon.hosts.pyside6 import host as pyside6_host
+
+        record(
+            "hostwindow/close",
+            "HostShell" not in pyside6_host.windows(),
+            f"windows={pyside6_host.windows()}",
+        )
+        self.next()
 
     # ---- 7) 原生菜单：能建出 Qt 菜单（最后一步，之后不再依赖 JS 回调） ----
     def step_native(self) -> None:
@@ -421,6 +461,7 @@ def main() -> int:
     window.show()
 
     h = Harness(app, window)
+    h.url = url
     h.steps = [
         h.step_menu_dispatch,
         h.step_state,
@@ -438,6 +479,7 @@ def main() -> int:
         h.step_opacity,
         h.step_visible,
         h.step_close_guard,
+        h.step_shellwindow,
         h.step_native,
     ]
     h.boot()
