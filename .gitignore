@@ -7,6 +7,7 @@ node_modules/
 *.egg-info/
 examples/basic/vendor/
 tests/verify_report.json
+tests/verify_pywebview_report.json
 
 # PyInstaller
 build/

@@ -1,3 +1,8 @@
+## 0.5.3
+
+- 依赖钉到 `axon-gui>=6.0.15`（npm `^2.0.15`）：pywebview 宿主补齐壳原语（`window_control` 24 种操作、`window_state` 11 字段同形、`windowState` / `windowCloseRequested` / `windowClosed` 事件、关闭守卫；未实现的 `window.drag` / `window.menu` / `tray` 不声明）；CI 安装口径同步。
+- 新增 `tests/verify_pywebview.py`（29 条）：在 pywebview 宿主上跑同一套 `ShellWindow` 断言（状态/最大化/还原/移动/缩放/置顶/关闭守卫/关闭事件），没实现的能力断言抛 `AxonCapabilityError` 并记 SKIP；CI 新增 pywebview 作业（ubuntu-24.04 + WebKitGTK + xvfb + openbox）。
+
 ## 0.5.2
 
 - 依赖钉到 `axon-gui>=6.0.14`（npm `^2.0.14`）：三宿主能力矩阵对齐（caps / `window_state` / `tray`）；CI 安装口径同步。

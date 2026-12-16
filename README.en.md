@@ -27,10 +27,10 @@ Everything else is frontend work. So this package is small on purpose: you can a
 ## Install
 
 ```bash
-pip install axon-shell      # pulls axon-gui>=6.0.14 and PySide6
+pip install axon-shell      # pulls axon-gui>=6.0.15 and PySide6
 ```
 
-Versions: `axon-shell` 0.5.2, `axon-gui` 6.0.14. Headless smoke tests run on Python 3.12, 3.13, 3.14 and 3.15 in CI (declared support `>=3.12,<3.16`). If `python -c "import axon, axon_shell"` is quiet, you are set.
+Versions: `axon-shell` 0.5.3, `axon-gui` 6.0.15. Headless smoke tests run on Python 3.12, 3.13, 3.14 and 3.15 in CI (declared support `>=3.12,<3.16`). If `python -c "import axon, axon_shell"` is quiet, you are set.
 
 ## Thirty seconds
 
@@ -144,8 +144,16 @@ For a full VSCode-style chrome built on top of these primitives, see
 
 ```bash
 python examples/basic/main.py --smoke     # connected + drag regions + window
-python tests/verify.py                    # 11 assertions, exit code = failures
+python tests/verify.py                    # Qt host: 24 assertions (the native menu item is SKIP except on Windows)
+xvfb-run -a python tests/verify_pywebview.py  # pywebview host (real WebKitGTK): 29 assertions
 ```
+
+`verify_pywebview.py` runs the same `ShellWindow` assertions on the pywebview host:
+state shape, maximize/restore, move/resize, always-on-top, close guard and close
+events. Capabilities pywebview does not implement (`window.drag` / `window.menu` /
+`tray`) assert "raises `AxonCapabilityError` and is not in caps" and are recorded
+as SKIP. It needs a Python that can import the system `python3-gi` and WebKitGTK
+(CI creates `python3 -m venv --system-site-packages`).
 
 ## Version
 
