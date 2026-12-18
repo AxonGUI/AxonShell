@@ -1,3 +1,7 @@
+## 0.5.5
+
+- 依赖钉到 `axon-gui>=6.0.17`（npm `^2.0.17`）：Tauri 宿主修 Windows 上验收脚本被注入两遍（同文档只启动一个循环）与 `axon://` 资产 URL 还原形态；壳代码无改动；CI、README 与 `tools/build_exe.py` 安装口径同步。
+
 ## 0.5.4
 
 - 依赖钉到 `axon-gui>=6.0.16`（npm `^2.0.16`）：Tauri/Rust 宿主补齐宿主侧运行时服务（`axon_tauri_host::runtime` / `store` / `events`）；CI 与 README 安装口径同步。
