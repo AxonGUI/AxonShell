@@ -14,7 +14,7 @@ This package ships **no UI at all** — no title bar, no menu bar, no button sty
 
 ## Why it exists
 
-Three things a browser cannot do, and they are exactly the three that need Python:
+Three things a browser cannot do — and only a host process can do them:
 
 1. **A frameless window** — drop the OS title bar, own the whole surface;
 2. **Dragging and resizing still work** — on Windows you must answer `WM_NCHITTEST` with `HTCAPTION`, which is what gives you real dragging, double-click maximize, edge snapping and border resizing; on Linux/macOS it falls back to `startSystemMove()` plus pointer deltas;
@@ -97,7 +97,7 @@ print(assets_dir())   # .../axon_shell/assets
 
 | Name | What it does |
 | --- | --- |
-| `ShellWindow(host, web_name, url, title=…, size=…, min_size=…, options=…)` | Host-agnostic window shell: depends only on `AxonHost` shell primitives (`window_control` / `window_state` / `screens` / host events), registers `Axon.Window`. Full set on the Qt host (`Pyside6Host`) today; pywebview has the `window.control` / `window.frameless` subset |
+| `ShellWindow(host, web_name, url, title=…, size=…, min_size=…, options=…)` | Host-agnostic window shell: depends only on `AxonHost` shell primitives (`window_control` / `window_state` / `screens` / host events), registers `Axon.Window`. Full set on both the Qt host (`Pyside6Host`) and the pywebview host (pywebview does not declare `window.drag` / `window.menu` / `tray`; that is stated honestly in its caps) |
 | `AxonShellWindow(web_name, url, title=…, size=…, min_size=…, options=…)` | Qt compatibility entry (host must be the PySide6 host): `AxonGUI` subclass, frameless, icon, initial size clamped to the screen, registers `Axon.Window` |
 | `WindowController` | The class behind `Axon.Window`; since 0.5 `WindowBridge` is no longer exported (importing the old name warns) |
 | `Axon.Window` controller | `minimize` `maximize` `restore` `toggleMaximize` `toggleFullScreen` `close` `setAlwaysOnTop` `setTitle` `setDragRegions` `beginSystemMove` `moveTo` `resizeTo` `moveBy` `frame` `state` `platform` `popupMenu` `closeMenu` |
@@ -157,7 +157,8 @@ as SKIP. It needs a Python that can import the system `python3-gi` and WebKitGTK
 
 ## Version
 
-`0.2.0` — shrunk from "theme included" to "native layer only". 0.1.x shipped a title bar, menus
+`0.5.3` — current release: host-agnostic `ShellWindow`, pywebview host support and the `verify_pywebview.py` verification bed.
+Since 0.2.0 it is shrunk from "theme included" to "native layer only": 0.1.x shipped a title bar, menus
 and a theme; all of that is gone. You write better chrome than we do.
 
 MIT © STofone
