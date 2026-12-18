@@ -14,7 +14,7 @@
 
 ## 为什么需要它
 
-浏览器里做不出下面三件事，这三件也只有它们需要 Python：
+浏览器里做不出下面三件事，这三件也只有宿主进程能做到：
 
 1. **无边框窗口**：去掉系统标题栏（`FramelessWindowHint`），整块界面归你；
 2. **拖动与缩放仍然有效**：Windows 上必须接管 `WM_NCHITTEST` 返回 `HTCAPTION`，系统才会给你真实的拖动、双击最大化、拖到边缘贴靠、四边缩放；Linux/macOS 上则退化成 `startSystemMove()` 与指针增量；
@@ -97,7 +97,7 @@ print(assets_dir())   # .../axon_shell/assets
 
 | 名字 | 说明 |
 | --- | --- |
-| `ShellWindow(host, web_name, url, title=…, size=…, min_size=…, options=…)` | 宿主无关的窗口壳：只依赖 `AxonHost` 的壳原语（`window_control` / `window_state` / `screens` / 宿主事件），注册 `Axon.Window`。当前 Qt 宿主（`Pyside6Host`）壳原语齐全；pywebview 只有 `window.control` / `window.frameless` 子集 |
+| `ShellWindow(host, web_name, url, title=…, size=…, min_size=…, options=…)` | 宿主无关的窗口壳：只依赖 `AxonHost` 的壳原语（`window_control` / `window_state` / `screens` / 宿主事件），注册 `Axon.Window`。Qt 宿主（`Pyside6Host`）与 pywebview 宿主的壳原语齐全（pywebview 未声明 `window.drag` / `window.menu` / `tray`，在 caps 里如实声明） |
 | `AxonShellWindow(web_name, url, title=…, size=…, min_size=…, options=…)` | Qt 兼容入口（`host` 只能是 PySide6 宿主）：`AxonGUI` 子类，去系统边框、设图标、初始尺寸不超出屏幕，注册 `Axon.Window` |
 | `WindowController` | `Axon.Window` 的实现类；0.5 起 `WindowBridge` 不再公开导出（导入旧名会给迁移提示） |
 | `Axon.Window`（控制器） | 见下面「窗口操作清单」 |
@@ -192,7 +192,7 @@ Python（CI 用 `python3 -m venv --system-site-packages` 建环境）。
 
 ## 版本
 
-`0.2.0` —— 从「带皮肤」收缩成「只做原生那层」。之前的 0.1.x 包含标题栏/菜单/主题，
-现在都删了：那些东西你写得比我好。
+`0.5.3` —— 当前版本：宿主无关的 `ShellWindow`、pywebview 宿主支持与 `verify_pywebview.py` 验证台。
+0.2.0 起从「带皮肤」收缩成「只做原生那层」：之前的 0.1.x 包含标题栏/菜单/主题，现在都删了——那些东西你写得比我好。
 
 MIT © STofone
