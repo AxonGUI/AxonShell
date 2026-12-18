@@ -1,3 +1,7 @@
+## 0.5.4
+
+- 依赖钉到 `axon-gui>=6.0.16`（npm `^2.0.16`）：Tauri/Rust 宿主补齐宿主侧运行时服务（`axon_tauri_host::runtime` / `store` / `events`）；CI 与 README 安装口径同步。
+
 ## 0.5.3
 
 - 依赖钉到 `axon-gui>=6.0.15`（npm `^2.0.15`）：pywebview 宿主补齐壳原语（`window_control` 24 种操作、`window_state` 11 字段同形、`windowState` / `windowCloseRequested` / `windowClosed` 事件、关闭守卫；未实现的 `window.drag` / `window.menu` / `tray` 不声明）；CI 安装口径同步。

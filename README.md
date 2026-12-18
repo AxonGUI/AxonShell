@@ -27,10 +27,10 @@
 ## 安装
 
 ```bash
-pip install axon-shell      # 会一并装上 axon-gui>=6.0.15 与 PySide6
+pip install axon-shell      # 会一并装上 axon-gui>=6.0.16 与 PySide6
 ```
 
-版本：`axon-shell` 0.5.3、`axon-gui` 6.0.15。Python 3.12 / 3.13 / 3.14 / 3.15 都在 CI 里跑无头自检（声明支持 `>=3.12,<3.16`）。装完 `python -c "import axon, axon_shell"` 不报错就对了。
+版本：`axon-shell` 0.5.4、`axon-gui` 6.0.16。Python 3.12 / 3.13 / 3.14 / 3.15 都在 CI 里跑无头自检（声明支持 `>=3.12,<3.16`）。装完 `python -c "import axon, axon_shell"` 不报错就对了。
 
 ## 三十秒接上
 
@@ -192,7 +192,7 @@ Python（CI 用 `python3 -m venv --system-site-packages` 建环境）。
 
 ## 版本
 
-`0.5.3` —— 当前版本：宿主无关的 `ShellWindow`、pywebview 宿主支持与 `verify_pywebview.py` 验证台。
+`0.5.4` —— 当前版本：宿主无关的 `ShellWindow`、pywebview 宿主支持与 `verify_pywebview.py` 验证台。
 0.2.0 起从「带皮肤」收缩成「只做原生那层」：之前的 0.1.x 包含标题栏/菜单/主题，现在都删了——那些东西你写得比我好。
 
 MIT © STofone
