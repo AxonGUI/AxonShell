@@ -1,3 +1,7 @@
+## 0.5.6
+
+- 依赖钉到 `axon-gui>=6.0.18`（npm `^2.0.18`）：未就绪窗口的跨窗口调用在三宿主上统一为立即失败（`AxonWindowNotReadyError`，`WINDOW_NOT_READY`），不再等超时；广播逐窗口返回 `{web, ok, value|error}`，`emit` 跳过未就绪窗口；壳代码无改动；CI、README 与 `tools/build_exe.py` 安装口径同步。
+
 ## 0.5.5
 
 - 依赖钉到 `axon-gui>=6.0.17`（npm `^2.0.17`）：Tauri 宿主修 Windows 上验收脚本被注入两遍（同文档只启动一个循环）与 `axon://` 资产 URL 还原形态；壳代码无改动；CI、README 与 `tools/build_exe.py` 安装口径同步。
