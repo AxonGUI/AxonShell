@@ -1,3 +1,7 @@
+## 0.5.8
+
+- 依赖钉到 `axon-gui[qt]>=6.0.20`（npm `^2.0.20`）：Qt 宿主改为 `[qt]` extra，基础包不再默认装 PySide6；CI、README 与 `tools/build_exe.py` 安装口径同步；壳代码无改动。
+
 ## 0.5.7
 
 - 依赖钉到 `axon-gui>=6.0.19`（npm `^2.0.19`）：新增 MyGo（Go）宿主（`hosts/go/mygo`）与 Go 内核（`sdk/go` 的 `Host`）；壳代码无改动；CI、README 与 `tools/build_exe.py` 安装口径同步。
