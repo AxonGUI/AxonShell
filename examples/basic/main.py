@@ -26,7 +26,8 @@ from PySide6.QtCore import QUrl  # noqa: E402
 from PySide6.QtGui import QDesktopServices  # noqa: E402
 from PySide6.QtWidgets import QApplication  # noqa: E402
 
-from axon import AxonController, AxonMagicGUI  # noqa: E402
+from axon import AxonController
+from axon.hosts.pyside6 import AxonMagicGUI  # noqa: E402
 from axon_shell import AxonShellWindow, assets_dir  # noqa: E402
 
 SHELL_ASSETS = Path(assets_dir())

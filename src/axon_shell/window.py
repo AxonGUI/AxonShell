@@ -24,7 +24,8 @@ from typing import TYPE_CHECKING, Any, Callable, Iterable, Optional, Sequence, T
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QApplication
 
-from axon import AxonEvent, AxonGUI, AxonMagicGUI
+from axon import AxonEvent
+from axon.hosts.pyside6 import AxonGUI, AxonMagicGUI
 from axon.AxonError import AxonCapabilityError
 
 if TYPE_CHECKING:

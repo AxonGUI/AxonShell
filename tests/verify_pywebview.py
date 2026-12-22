@@ -27,7 +27,7 @@ from typing import Any, Callable
 TESTS = Path(__file__).resolve().parent
 ROOT = TESTS.parent
 AXON = ROOT.parent / "Axon"
-for extra in (str(ROOT / "src"), str(AXON / "core-py")):
+for extra in (str(ROOT / "src"), str(AXON / "hosts" / "python")):
     if Path(extra).is_dir() and extra not in sys.path:
         sys.path.insert(0, extra)
 

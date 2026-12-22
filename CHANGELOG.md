@@ -1,3 +1,7 @@
+## 0.6.0
+
+- 适配 `axon-gui[qt]>=7.0.0`（npm `^3.0.0`）：Python 运行时分发根迁到 `hosts/python`，Qt 入口（`AxonGUI`、`AxonMagicGUI`）移到 `axon.hosts.pyside6`；`window.py`、示例与验证脚本的导入同步更新；依赖、CI、README 与 `tools/build_exe.py` 安装口径同步。
+
 ## 0.5.8
 
 - 依赖钉到 `axon-gui[qt]>=6.0.20`（npm `^2.0.20`）：Qt 宿主改为 `[qt]` extra，基础包不再默认装 PySide6；CI、README 与 `tools/build_exe.py` 安装口径同步；壳代码无改动。

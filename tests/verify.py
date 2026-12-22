@@ -26,7 +26,7 @@ from PySide6.QtCore import QTimer  # noqa: E402
 from PySide6.QtWidgets import QApplication  # noqa: E402
 
 import main as demo  # noqa: E402
-from axon import AxonMagicGUI  # noqa: E402
+from axon.hosts.pyside6 import AxonMagicGUI  # noqa: E402
 from axon_shell import AxonShellWindow  # noqa: E402
 
 RESULTS: list[dict] = []
