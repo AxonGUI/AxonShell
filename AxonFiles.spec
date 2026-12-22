@@ -7,7 +7,7 @@ datas += collect_data_files('axon_shell')
 
 a = Analysis(
     ['/workspace/AxonShell/examples/files/main.py'],
-    pathex=['/workspace/AxonShell/src', '/workspace/Axon/core-py'],
+    pathex=['/workspace/AxonShell/src', '/workspace/Axon/hosts/python'],
     binaries=[],
     datas=datas,
     hiddenimports=[],
