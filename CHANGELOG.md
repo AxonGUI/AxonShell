@@ -1,3 +1,7 @@
+## 0.6.1
+
+- 依赖钉到 `axon-gui[qt]>=7.1.0`（npm `^3.1.0`）：获得 Rust / Go 控制器与前端控制器的多语言类型生成（`axon-gui types`）；壳代码无改动；CI、README 与 `tools/build_exe.py` 安装口径同步。
+
 ## 0.6.0
 
 - 适配 `axon-gui[qt]>=7.0.0`（npm `^3.0.0`）：Python 运行时分发根迁到 `hosts/python`，Qt 入口（`AxonGUI`、`AxonMagicGUI`）移到 `axon.hosts.pyside6`；`window.py`、示例与验证脚本的导入同步更新；依赖、CI、README 与 `tools/build_exe.py` 安装口径同步。
