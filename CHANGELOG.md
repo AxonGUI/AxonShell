@@ -1,3 +1,7 @@
+## 0.6.2
+
+- 依赖钉到 `axon-gui[qt]>=7.1.1`（npm `^3.1.1`）：包含 Vite 类型生成插件与 `axon-gui types` 的死循环修复；壳代码无改动；CI、README 与 `tools/build_exe.py` 安装口径同步。
+
 ## 0.6.1
 
 - 依赖钉到 `axon-gui[qt]>=7.1.0`（npm `^3.1.0`）：获得 Rust / Go 控制器与前端控制器的多语言类型生成（`axon-gui types`）；壳代码无改动；CI、README 与 `tools/build_exe.py` 安装口径同步。
