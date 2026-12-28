@@ -1,3 +1,7 @@
+## 0.6.4
+
+- 依赖钉到 `axon-gui[qt]>=7.3.0`（npm `^3.3.0`）：MCP 适配并入主包 `axon.mcp`（`pip install "axon-gui[qt,mcp]"`）；壳代码无改动；CI、README 与 `tools/build_exe.py` 安装口径同步。
+
 ## 0.6.3
 
 - 依赖钉到 `axon-gui[qt]>=7.2.0`（npm `^3.2.0`）：包含控制器工具投影层（`@tool` / `ToolRegistry`）与可选 MCP 适配包 `axon-gui-mcp`；壳代码无改动；CI、README 与 `tools/build_exe.py` 安装口径同步。
