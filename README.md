@@ -27,10 +27,10 @@
 ## 安装
 
 ```bash
-pip install axon-shell      # 会一并装上 axon-gui[qt]>=7.2.0 与 PySide6
+pip install axon-shell      # 会一并装上 axon-gui[qt]>=7.3.0 与 PySide6
 ```
 
-版本：`axon-shell` 0.6.3、`axon-gui` 7.2.0。Python 3.12 / 3.13 / 3.14 / 3.15 都在 CI 里跑无头自检（声明支持 `>=3.12,<3.16`）。装完 `python -c "import axon, axon_shell"` 不报错就对了。
+版本：`axon-shell` 0.6.4、`axon-gui` 7.3.0。Python 3.12 / 3.13 / 3.14 / 3.15 都在 CI 里跑无头自检（声明支持 `>=3.12,<3.16`）。装完 `python -c "import axon, axon_shell"` 不报错就对了。
 
 ## 三十秒接上
 
@@ -193,7 +193,7 @@ Python（CI 用 `python3 -m venv --system-site-packages` 建环境）。
 
 ## 版本
 
-`0.6.3` —— 当前版本：依赖钉到 `axon-gui[qt]>=7.2.0`（npm `^3.2.0`），包含控制器工具投影层（`@tool` / `ToolRegistry`）与可选 MCP 适配包 `axon-gui-mcp`；壳代码无改动。
+`0.6.4` —— 当前版本：依赖钉到 `axon-gui[qt]>=7.3.0`（npm `^3.3.0`），包含控制器工具投影层（`@tool` / `ToolRegistry`）与可选 MCP 适配包 `axon-gui-mcp`；壳代码无改动。
 `0.6.2` —— 依赖钉到 `axon-gui[qt]>=7.1.1`（npm `^3.1.1`），包含 Vite 类型生成死循环修复；壳代码无改动。
 `0.5.7` —— 依赖 `axon-gui` 6.0.19（新增 MyGo（Go）宿主与 Go 内核）。
 `0.5.4` —— 宿主无关的 `ShellWindow`、pywebview 宿主支持与 `verify_pywebview.py` 验证台。
