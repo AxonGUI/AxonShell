@@ -27,10 +27,10 @@ Everything else is frontend work. So this package is small on purpose: you can a
 ## Install
 
 ```bash
-pip install axon-shell      # pulls axon-gui[qt]>=7.1.1 and PySide6
+pip install axon-shell      # pulls axon-gui[qt]>=7.2.0 and PySide6
 ```
 
-Versions: `axon-shell` 0.6.2, `axon-gui` 7.1.1. Headless smoke tests run on Python 3.12, 3.13, 3.14 and 3.15 in CI (declared support `>=3.12,<3.16`). If `python -c "import axon, axon_shell"` is quiet, you are set.
+Versions: `axon-shell` 0.6.3, `axon-gui` 7.2.0. Headless smoke tests run on Python 3.12, 3.13, 3.14 and 3.15 in CI (declared support `>=3.12,<3.16`). If `python -c "import axon, axon_shell"` is quiet, you are set.
 
 ## Thirty seconds
 
@@ -158,7 +158,8 @@ as SKIP. It needs a Python that can import the system `python3-gi` and WebKitGTK
 
 ## Version
 
-`0.6.2` — current release: pins `axon-gui[qt]>=7.1.1` (npm `^3.1.1`), including the Vite type-generation loop fix; no shell code changes.
+`0.6.3` — current release: pins `axon-gui[qt]>=7.2.0` (npm `^3.2.0`), adding the controller tool projection layer (`@tool` / `ToolRegistry`) and the optional `axon-gui-mcp` adapter; no shell code changes.
+`0.6.2` — pins `axon-gui[qt]>=7.1.1` (npm `^3.1.1`), including the Vite type-generation loop fix; no shell code changes.
 `0.5.7` — depends on `axon-gui` 6.0.19 (adds the MyGo (Go) host and Go kernel).
 `0.5.4` — host-agnostic `ShellWindow`, pywebview host support and the `verify_pywebview.py` verification bed.
 Since 0.2.0 it is shrunk from "theme included" to "native layer only": 0.1.x shipped a title bar, menus
